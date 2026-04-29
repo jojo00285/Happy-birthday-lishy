@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Alishba! 🥳</title>
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap-grid.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: radial-gradient(circle, #4a0e1c 0%, #000000 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: white;
+            text-align: center;
+        }
+
+        /* Floating Animation */
+        span.icon {
+            position: absolute; bottom: -50px; z-index: 1; pointer-events: none;
+            animation: moveUp linear infinite;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Central Container using <main> instead of <div> */
+        main {
+            position: relative;
+            z-index: 10;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 50px;
+            border: 2px solid rgba(255, 77, 109, 0.5);
+            box-shadow: 0 0 50px rgba(255, 77, 109, 0.3);
+            max-width: 600px;
+            width: 90%;
+        }
+
+        /* Text Styling - Directly inside Semantic Tags */
+        h1 {
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(to bottom, #ffffff, #ff4d6d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        mark {
+            background: none;
+            color: #ff4d6d;
+            font-size: clamp(2.5rem, 10vw, 4.5rem);
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+            display: block;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #ffb3c1;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-weight: 300;
+        }
+
+        header {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="hbd1.mp3" type="audio/mpeg">
+    </audio>
+
+    <main>
+    <body onclick="startMusic()"> <div id="sound-overlay">Tap anywhere for Music 🎵</div>
+
+        <header>👑</header>
+        
+        <h1>Once Again <br> Happy Birthday</h1>
+        
+        <mark>Alishba</mark>
+        
+        <footer>From our Squad Crew 💖</footer>
+    </main>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        let musicStarted = false;
+
+        // --- Music Logic ---
+        function startMusic() {
+            if (!musicStarted) {
+                music.play().catch(error => {
+                    console.log("Autoplay blocked by browser. Interaction required.");
+                });
+                musicStarted = true;
+            }
+        }
+
+        // --- Floating Hearts/Icons Logic ---
+        const icons = ['💖', '✨', '🎈', '🎂', '🔥', '💗', '⭐', '🌸'];
+        function createIcon(isInitial = false) {
+            const icon = document.createElement('span');
+            icon.className = 'icon';
+            icon.innerText = icons[Math.floor(Math.random() * icons.length)];
+            icon.style.left = Math.random() * 100 + "vw";
+            icon.style.fontSize = (Math.random() * 20 + 20) + "px";
+            if(isInitial) icon.style.bottom = Math.random() * 100 + "vh";
+            const dur = Math.random() * 5 + 6;
+            icon.style.animationDuration = dur + "s";
+            document.body.appendChild(icon);
+            setTimeout(() => icon.remove(), dur * 1000);
+        }
+
+        // --- Grand Fireworks Logic ---
+        function fire() {
+            // Left Side Burst
+            confetti({
+                particleCount: 100,
+                angle: 60,
+                spread: 70,
+                origin: { x: 0, y: 0.6 },
+                colors: ['#ff4d6d', '#ffffff', '#ffb3c1']
+            });
+            // Right Side Burst
+            confetti({
+                particleCount: 100,
+                angle: 120,
+                spread: 70,
+                origin: { x: 1, y: 0.6 },
+                colors: ['#ff4d6d', '#ffffff', '#ffb3c1']
+            });
+        }
+
+        window.onload = () => {
+            // Create initial icons
+            for(let i=0; i<30; i++) createIcon(true);
+            setInterval(createIcon, 300);
+
+            // Trigger Fireworks
+            fire(); 
+            setInterval(fire, 3000); // Repeat every 3 seconds
+        };
+    </script>
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js">
+
+</body>
+</html>

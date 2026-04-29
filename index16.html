@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Finale for Lishyy! 🎁</title>
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap-grid.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: radial-gradient(circle, #4a0e1c 0%, #000000 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: white;
+            text-align: center;
+        }
+
+        /* Starry Background */
+        body::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(white 1px, transparent 1px), radial-gradient(rgba(255, 77, 109, 0.2) 1px, transparent 1px);
+            background-size: 120px 120px, 180px 180px; opacity: 0.5; z-index: 0;
+        }
+
+        .float-element {
+            position: absolute; bottom: -50px; z-index: 1; pointer-events: none;
+            animation: moveUp linear infinite;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .content-box {
+            position: relative; z-index: 10; width: 90%; max-width: 500px;
+        }
+
+        /* Pre-open Intro Text */
+        .intro-text {
+            font-size: 16px; line-height: 1.6; margin-bottom: 25px;
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 77, 109, 0.1);
+            padding: 20px; border-radius: 20px;
+            border-left: 4px solid #ff4d6d;
+        }
+
+        .intro-text span { color: #ff4d6d; font-weight: 800; }
+
+        .gift-box {
+            font-size: 100px; cursor: pointer; display: inline-block;
+            animation: shake 1.5s ease-in-out infinite; transition: 0.3s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-10deg) scale(1.1); }
+            40% { transform: rotate(10deg) scale(1.1); }
+            60% { transform: rotate(-10deg) scale(1.1); }
+            80% { transform: rotate(10deg) scale(1.1); }
+        }
+
+        .tap-text {
+            margin-top: 15px; font-size: 18px; color: #ff4d6d;
+            font-weight: 600; text-transform: uppercase;
+        }
+
+        /* Surprise Section: The Sticker */
+        .surprise {
+            display: none; transform: scale(0);
+        }
+
+        .surprise.show {
+            display: block; animation: popIn 0.6s cubic-bezier(0.17, 0.89, 0.32, 1.49) forwards;
+        }
+
+        @keyframes popIn {
+            to { transform: scale(1); }
+        }
+
+        .brain-sticker {
+            width: 50%; max-width: 320px; margin: 0 auto;
+            border-radius: 20px;
+            filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.3));
+        }
+
+        .funny-msg {
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);
+            padding: 20px; border-radius: 25px; border: 1px solid #ff4d6d;
+            margin-top: 20px; font-size: 18px; font-weight: 600;
+        }
+
+        .next-btn {
+            margin-top: 25px; padding: 12px 30px; background: #ff4d6d;
+            border: none; border-radius: 50px; color: white; cursor: pointer;
+            font-weight: 600; display: none; text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content-box" id="mainContainer">
+        <div id="preOpen">
+            <div class="intro-text">
+                Wasy tery pas duniya ki sb sy qeemti cheez ha, ik bhtt hi <span>beautiful, sweet aur cute friend JOJO yani ME!</span> 💁‍♀️✨ <br><br>
+                Phir bhi bhtt sochny ky bd tery liye ye gift choose kiya ha...
+            </div>
+            
+            <div class="gift-box" onclick="openGift()">🎁</div>
+            <div class="tap-text">Tap to open your gift Lishy! ✨</div>
+        </div>
+
+        <div class="surprise" id="surpriseSection">
+            <img src="squad (5).jpg" alt="Brain Gift Sticker" class="brain-sticker">
+            
+            <div class="funny-msg">
+                Iss ki tjy sb sy zyada zroort ha! 😂🤣🤣🫵 <br>
+                Umeed ha ab thora aqal sy kaam lo gi! 😜
+            </div>
+            <button class="next-btn" id="nextBtn" onclick="window.location.href='index17.html'">
+                Final! ➡
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Floating Background Elements
+        const icons = ['🎈', '✨', '💖', '🎁', '🎂', '😂', '🔥', '💗'];
+        function createIcon(isInitial = false) {
+            const icon = document.createElement('div');
+            icon.classList.add('float-element');
+            icon.innerText = icons[Math.floor(Math.random() * icons.length)];
+            icon.style.left = Math.random() * 100 + "vw";
+            icon.style.fontSize = (Math.random() * 20 + 20) + "px";
+            if(isInitial) icon.style.bottom = Math.random() * 100 + "vh";
+            const dur = Math.random() * 5 + 6;
+            icon.style.animationDuration = dur + "s";
+            document.body.appendChild(icon);
+            setTimeout(() => icon.remove(), dur * 1000);
+        }
+
+        window.onload = () => {
+            for(let i=0; i<20; i++) createIcon(true);
+            setInterval(createIcon, 400);
+        };
+
+        function openGift() {
+            // Hide intro and show surprise
+            document.getElementById('preOpen').style.display = 'none';
+            const surprise = document.getElementById('surpriseSection');
+            surprise.classList.add('show');
+            
+            // Show next button after a short delay
+            setTimeout(() => {
+                document.getElementById('nextBtn').style.display = 'inline-block';
+            }, 1500);
+        }
+    </script>
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js">
+
+</body>
+</html>

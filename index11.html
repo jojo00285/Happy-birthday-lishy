@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Malika to Alishba 🫀</title>
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap-grid.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle, #1a0f1f 0%, #000000 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 0;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+        }
+
+        /* Floating Birthday & Heart Icons */
+        .floating-icon {
+            position: absolute;
+            animation: float 4s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        .heading {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(35px, 10vw, 60px);
+            color: #ff4d6d;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+            z-index: 10;
+        }
+
+        /* The Letter Card */
+        main {
+            width: 90%;
+            max-width: 550px;
+            background: #fdf5e6; /* Vintage paper color */
+            padding: 50px 30px;
+            border-radius: 25px;
+            position: relative;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+            z-index: 10;
+            border: 4px solid rgba(255, 77, 109, 0.3);
+        }
+
+        article {
+            font-size: 17px;
+            color: #332211;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            text-align: left;
+            font-weight: 400;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 20px;
+            background-color: #ff4d6d;
+            animation: blink 0.7s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Decorative Elements */
+        header.decoration { position: absolute; top: -35px; left: 50%; transform: translateX(-50%); font-size: 55px; z-index: 11; }
+        aside.roses { position: absolute; top: 20px; right: 10px; font-size: 35px; line-height: 1; opacity: 0.8; }
+        footer.decoration { position: absolute; bottom: 15px; right: 20px; font-size: 25px; }
+
+        /* Next Button */
+        .next-btn {
+            text-decoration: none;
+            background: linear-gradient(45deg, #ff4d6d, #c9184a);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 18px;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+            transition: 0.3s;
+            z-index: 20;
+            margin-top: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: none;
+        }
+
+        .next-btn:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(255, 77, 109, 0.6); }
+
+    </style>
+</head>
+<!-- <body onclick="startMusic()"> <div id="sound-overlay">Tap anywhere for Music 🎵</div>
+    <audio id="bgMusic" loop>
+        <source src="music" type="audio/mpeg">
+    </audio> -->
+ 
+        <script>
+        const music = document.getElementById('bgMusic');
+        let musicStarted = false;
+
+        // --- Music Logic ---
+        function startMusic() {
+            if (!musicStarted) {
+                music.play().catch(error => {
+                    console.log("Autoplay blocked by browser. Interaction required.");
+                });
+                musicStarted = true;
+            }
+        }
+    </script>
+<body>
+
+    <h1 class="heading">From your Murshad</h1>
+
+    <main>
+        <header class="decoration">🫂</header>
+        <aside class="roses">🌹<br>✨</aside>
+
+        <article id="typewriter"></article>
+        <span class="cursor" id="cursor"></span>
+
+        <footer class="decoration">🧿❤️</footer>
+    </main>
+
+    <a href="index12.html" class="next-btn">
+        Who's Next <i class="fas fa-chevron-right"></i>
+    </a>
+
+    <script>
+        // Malika's full message from the screenshot
+        const text = `Murshadd 🫀❤️
+Very very happiest birthday 🎈🎂
+hmesha Khush rho hmary sth rho or Allah Pak tumhy dhair sari kamiyabian Ata frmayen illahi ameen 🤲
+
+Secondly I really wala missss youuuuu 🫀🥹🫂 BHT yd AA rhi h
+You're one of the best part of my life 💞 i never forget it
+Allah Pak n mujhy itny achy achy namoono sy nawaza h alhumdulillah 🤲
+
+Yr mn Kia kahoon.... tuuuu bhttt bhtttttt achii h udas logon KO hnsana koi tujh sy seeekhy itni care krti h SB ki
+Or SB sy achiii BT Teri k Tu Dusron ko suntiii h or yrrr Teri jhappi 🫂 KO mn bht miss kr rhi hoon tery lie note likhty sari memories mind mn revind ho gai last year wali Teri bdy yd AA gai itna mzaaa Aya tha
+
+Some bonds aren't chosen, they're gifted by the universe. They come into your life like the blessings ✨💞
+
+Kbi kbi mn sochti hoon agr tum logon jsy namoono Zindagi mn na hoty to Zindagi Kasi Hoti doston k bhaghair koi Zindagi ni h 🥹 Having a dirty minded best frnd is much better than a fake frndzzzz.......
+
+Y line special tery lie ❤️‍🩹✨
+کچھ یار بھی شفا ہوتے ہیں 🥀
+ملتے ہیں تو سکون ملتا ہے 🌷🫂`;
+
+        const typewriterElement = document.getElementById('typewriter');
+        let index = 0;
+
+        function type() {
+            if (index < text.length) {
+                typewriterElement.textContent += text.charAt(index);
+                index++;
+                
+                // Natural typing speed
+                let speed = 45; 
+                const char = text.charAt(index - 1);
+                if (char === '.' || char === '🤲' || char === '✨' || char === '💞') speed = 300;
+                
+                setTimeout(type, speed);
+            } else {
+                document.getElementById('cursor').style.display = 'none';
+            }
+        }
+
+        window.onload = () => {
+            type();
+            createIcons();
+        };
+
+        function createIcons() {
+            const icons = ['🎈', '🎂', '🫀', '🫂', '✨', '💖', '🎁'];
+            setInterval(() => {
+                const icon = document.createElement('span');
+                icon.className = 'floating-icon';
+                icon.innerText = icons[Math.floor(Math.random() * icons.length)];
+                icon.style.left = Math.random() * 100 + 'vw';
+                icon.style.fontSize = Math.random() * 20 + 15 + 'px';
+                icon.style.animationDuration = Math.random() * 2 + 3 + 's';
+                
+                document.body.appendChild(icon);
+                setTimeout(() => icon.remove(), 4000);
+            }, 300);
+        }
+    </script>
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js">
+
+</body>
+</html>

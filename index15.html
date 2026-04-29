@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lines from Heart</title>
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap-grid.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #000; /* Dark Background */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.7);
+            animation: float 4s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        .heading {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(25px, 6vw, 40px);
+            color: #ff4d6d;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.5);
+            z-index: 10;
+        }
+
+        /* Letter Card */
+        .letter-card {
+            width: 90%;
+            max-width: 450px;
+            background: #fdf5e6; /* Creamy paper color like image */
+            padding: 40px 30px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 10;
+            min-height: 400px;
+        }
+
+        .letter-content {
+            font-size: 18px;
+            color: #443322;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #ff4d6d;
+            animation: blink 0.7s infinite;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Decorative Icons like the image */
+        .decoration-top {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px;
+        }
+
+        .decoration-bottom {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            color: #ff4d6d;
+            font-size: 30px;
+            opacity: 0.8;
+        }
+
+        .roses-side {
+            position: absolute;
+            top: 20px;
+            right: -10px;
+            font-size: 40px;
+            color: #c00;
+        }
+
+        .next-btn {
+    text-decoration: none;
+    background: linear-gradient(45deg, #ff4d6d, #c9184a);
+    color: white;
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 18px;
+    box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+    transition: all 0.3s ease;
+    z-index: 20;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px; /* Card se thora gap dene ke liye */
+}
+
+.next-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 25px rgba(255, 77, 109, 0.6);
+    background: linear-gradient(45deg, #ff758f, #ff4d6d);
+}
+
+.next-btn i {
+    font-size: 14px;
+}
+    </style>
+</head>
+<body onclick="startMusic()"> <div id="sound-overlay">Tap anywhere for Music 🎵</div>
+    <audio id="bgMusic" loop>
+        <source src="dosti.mp3" type="audio/mpeg">
+    </audio>
+ 
+        <script>
+        const music = document.getElementById('bgMusic');
+        let musicStarted = false;
+
+        // --- Music Logic ---
+        function startMusic() {
+            if (!musicStarted) {
+                music.play().catch(error => {
+                    console.log("Autoplay blocked by browser. Interaction required.");
+                });
+                musicStarted = true;
+            }
+        }
+    </script>
+<body>
+
+    <h1 class="heading">from Your Cutest,Sweetest,<br>  Beautiful Bestie Jojo  </h1>
+
+    <div class="letter-card">
+
+
+        <div class="decoration-top">🐼</div>
+        
+        <div class="roses-side">🌹<br>🌹</div>
+
+        <div class="letter-content" id="typewriter"></div>
+        <span class="cursor" id="cursor"></span>
+
+        <div class="decoration-bottom">❤️✨</div>
+
+    </div>
+<a href="index16.html" class="next-btn">
+    let's celebrate <i class="fas fa-chevron-right"></i>
+</a>
+    <script>
+        const text = `Dear lishy,
+        Pagal, namooni, par meri sab se pyari dost! 🎂🎈 Zindagi tere baghair boring hoti. Shukar hai ke tu meri life mein hai (varna main kis ka dimaag khati?). Tu sirf meri best friend nahi, tu meri 'partner in crime' hai. Aaj tera din hai, toh khush reh aur hamesha aise hi sab ka khayal rakhne wali pyari lishyu bani rehna. Love you loads! 🎁✨
+        Ya Allah, meri is pyari si dost ki har mushkil ko asani mein badal de. Iske naseeb hamesha roshan rakhna aur iski hansi ko kabhi phika mat parne dena. Isse wo sab mile jo iske haq mein behtar ho. Ameen! Happy Birthday Lishay! 🤲💖🧿
+`;
+
+        const typewriterElement = document.getElementById('typewriter');
+        let index = 0;
+
+        function type() {
+            if (index < text.length) {
+                typewriterElement.textContent += text.charAt(index);
+                index++;
+                setTimeout(type, 80); // Speed of typing
+            } else {
+                document.getElementById('cursor').style.display = 'none';
+            }
+        }
+
+        // Start typing on load
+        window.onload = () => {
+            type();
+            createHearts();
+        };
+
+        // Function to create floating hearts
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('i');
+                heart.classList.add('fas', 'fa-heart', 'heart');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.duration = Math.random() * 2 + 3 + 's';
+                
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 4000);
+            }, 300);
+        }
+    </script>
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js">
+
+</body>
+</html>

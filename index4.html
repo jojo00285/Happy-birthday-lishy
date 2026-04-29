@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Birthday Night</title>
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap-grid.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle, #4a0e1c 0%, #000000 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Standard Icons Animation */
+        .icon-bg {
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.6;
+            animation: moveUp 12s linear infinite;
+        }
+
+        /* Hearts specific Animation (Thoda fast aur different) */
+        .heart-float {
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+            color: #ff4d6d;
+            animation: floatHeart 8s ease-in-out infinite;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(105vh) translateX(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-15vh) translateX(40px) rotate(20deg); opacity: 0; }
+        }
+
+        /* Glassmorphism Card Style */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 25px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            z-index: 10;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff4d6d;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+            text-transform: uppercase;
+        }
+
+        .wish-list {
+            overflow-y: auto;
+            padding-right: 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .wish-list::-webkit-scrollbar { width: 5px; }
+        .wish-list::-webkit-scrollbar-thumb { background: #ff4d6d; border-radius: 10px; }
+
+        .wish-item {
+            background: rgba(255, 77, 109, 0.1);
+            padding: 12px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            border: 1px solid rgba(255, 77, 109, 0.2);
+            transition: 0.3s;
+        }
+
+        .wish-item:hover {
+            background: rgba(255, 77, 109, 0.2);
+            transform: scale(1.02);
+        }
+
+        .num { color: #ff758f; font-weight: bold; margin-right: 15px; font-size: 18px; }
+        .txt { color: #ffffff; font-size: 14px; text-align: left; line-height: 1.4; }
+
+        .next-btn {
+            margin-top: 20px;
+            padding: 12px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .next-btn:hover { transform: scale(1.05); background: #ff758f; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Your Birthday Wishes Lishy ✨</h1>
+        <div class="wish-list">
+            <div class="wish-item"><span class="num">01</span><span class="txt">May your year be filled with laughter and joy!</span></div>
+            <div class="wish-item"><span class="num">02</span><span class="txt">Wishing you endless adventures and fun.</span></div>
+            <div class="wish-item"><span class="num">03</span><span class="txt">May all your dreams come true this year.</span></div>
+            <div class="wish-item"><span class="num">04</span><span class="txt">Hope you get all the cake you want!</span></div>
+            <div class="wish-item"><span class="num">05</span><span class="txt">May your friendships grow even stronger.</span></div>
+            <div class="wish-item"><span class="num">06</span><span class="txt">Wishing you lots of surprises and gifts!</span></div>
+            <div class="wish-item"><span class="num">07</span><span class="txt">May you always find reasons to smile.</span></div>
+            <div class="wish-item"><span class="num">08</span><span class="txt">May your life be as bright as the sun and calm as the moon.</span></div>
+            <div class="wish-item"><span class="num">09</span><span class="txt">Wishing you a year of amazing health and prosperity.</span></div>
+            <div class="wish-item"><span class="num">10</span><span class="txt">May you keep glowing and inspiring everyone!</span></div>
+        </div>
+        <button class="next-btn" onclick="window.location.href='index5.html'">Click to see! ✨</button>
+    </div>
+
+    <script>
+        const icons = ['🎈', '✨', '🎂', '🎁', '🎉'];
+        const hearts = ['💖', '🌟', '💞', '❤️'];
+
+        function createFloatingElement(type, array, initial = false) {
+            const element = document.createElement('div');
+            element.classList.add(type === 'heart' ? 'heart-float' : 'icon-bg');
+            element.innerText = array[Math.floor(Math.random() * array.length)];
+            
+            element.style.left = Math.random() * 100 + "vw";
+            element.style.fontSize = (Math.random() * 20 + 15) + "px";
+            
+            // Random duration taaki natural lage
+            const duration = Math.random() * 5 + (type === 'heart' ? 7 : 10);
+            element.style.animationDuration = duration + "s";
+
+            // AGAR INITIAL HAI: Toh icons screen ke darmiyan se start honge
+            if (initial) {
+                element.style.bottom = Math.random() * 100 + "vh";
+            }
+
+            document.body.appendChild(element);
+
+            // Cleanup
+            setTimeout(() => element.remove(), duration * 1000);
+        }
+
+        // 1. FORUN START: Page load hote hi 15 icons aur 10 hearts screen par aa jayenge
+        window.onload = () => {
+            for(let i=0; i<15; i++) createFloatingElement('icon', icons, true);
+            for(let i=0; i<10; i++) createFloatingElement('heart', hearts, true);
+            
+            // 2. CONTINUOUS: Baad mein naye naye aate rahenge
+            setInterval(() => createFloatingElement('icon', icons), 2000);
+            setInterval(() => createFloatingElement('heart', hearts), 1200);
+        };
+    </script>
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js">
+
+</body>
+</html>

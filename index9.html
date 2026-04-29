@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Time - Memories</title>
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap-grid.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #4a0e1c 0%, #050505 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+            color: white;
+            overflow-x: hidden;
+            cursor: pointer; /* User ko pata chale click karna hai */
+        }
+
+        .page-title {
+            font-size: clamp(40px, 8vw, 70px);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            text-align: center;
+            background: linear-gradient(to bottom, #ff4d6d, #ff758f, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(255, 77, 109, 0.4));
+            margin-bottom: 60px;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+            z-index: 2;
+        }
+
+        .photo-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 18px;
+            transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-15px);
+            border-color: #ff4d6d;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 77, 109, 0.2);
+        }
+
+        .img-container {
+            width: 100%;
+            aspect-ratio: 4/5;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .photo-card:hover .img-container img {
+            transform: scale(1.1);
+        }
+
+        .heart-icon {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: #ff4d6d;
+            font-size: 22px;
+            z-index: 3;
+        }
+
+        .caption {
+            margin-top: 15px;
+            font-size: 15px;
+            color: #ffb3c1;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* Music Hint */
+        .music-hint {
+            position: fixed;
+            bottom: 20px;
+            background: rgba(255, 77, 109, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body onclick="startMusic()"> <div id="sound-overlay">Tap anywhere for Music 🎵</div>
+    <audio id="bgMusic" loop>
+        <source src="music (9).mpeg" type="audio/mpeg">
+    </audio>
+ 
+        <script>
+        const music = document.getElementById('bgMusic');
+        let musicStarted = false;
+
+        // --- Music Logic ---
+        function startMusic() {
+            if (!musicStarted) {
+                music.play().catch(error => {
+                    console.log("Autoplay blocked by browser. Interaction required.");
+                });
+                musicStarted = true;
+            }
+        }
+    </script>
+    
+    <style>
+        /* User ko batane ke liye ke click karna hai */
+        body { cursor: pointer; }
+    </style>
+    <h1 class="page-title">Golden Time</h1>
+
+    <div class="memories-grid">
+        <div class="photo-card"><i class="fas fa-heart heart-icon"></i><div class="img-container"><img src="squad (8).jpg" alt="1"></div><p class="caption">Pure Happiness ✨</p></div>
+        <div class="photo-card"><i class="fas fa-heart heart-icon"></i><div class="img-container"><img src="squad (17).jpg" alt="2"></div><p class="caption">Special Moments ❤️</p></div>
+        <div class="photo-card"><i class="fas fa-heart heart-icon"></i><div class="img-container"><img src="squad (16).jpg" alt="3"></div><p class="caption">Unforgettable 🌹</p></div>
+        <div class="photo-card"><i class="fas fa-heart heart-icon"></i><div class="img-container"><img src="squad (18).jpg" alt="4"></div><p class="caption">Together Always 💍</p></div>
+        <div class="photo-card"><i class="fas fa-heart heart-icon"></i><div class="img-container"><img src="squad (19).jpg" alt="5"></div><p class="caption">Sweetest Smile 😊</p></div>
+        <div class="photo-card"><i class="fas fa-heart heart-icon"></i><div class="img-container"><img src="squad (23).jpg" alt="6"></div><p class="caption">The Best Day 🎀</p></div>
+        
+        <div class="photo-card"><i class="fas fa-heart heart-icon"></i><div class="img-container"><img src="squad (1).jpg" alt="7"></div><p class="caption">Golden Memories 🌟</p></div>
+        <div class="photo-card"><i class="fas fa-heart heart-icon"></i><div class="img-container"><img src="squad (2).jpg" alt="8"></div><p class="caption">Lovely Evening 🌙</p></div>
+        <div class="photo-card"><i class="fas fa-heart heart-icon"></i><div class="img-container"><img src="squad (9).jpg" alt="9"></div><p class="caption">Bestest Day</p></div>
+        <div class="photo-card"><i class="fas fa-heart heart-icon"></i><div class="img-container"><img src="squad (27).jpg" alt="10"></div><p class="caption">looking good together 🏔️</p></div>
+        <div class="photo-card"><i class="fas fa-heart heart-icon"></i><div class="img-container"><img src="squad (21).jpg" alt="11"></div><p class="caption">Laughter & Joy 😂</p></div>
+        <div class="photo-card"><i class="fas fa-heart heart-icon"></i><div class="img-container"><img src="squad (22).jpg" alt="12"></div><p class="caption">friends Forever ♾️</p></div>
+    </div>
+
+    <div style="width: 100%; display: flex; justify-content: center; margin-top: 50px; margin-bottom: 40px;">
+        <a href="index10.html" class="next-page-btn">
+            <span>Go to next</span>
+            <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+    
+    <style>
+        .next-page-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 35px;
+            background: linear-gradient(45deg, #ff4d6d, #c9184a);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+        }
+    
+        .next-page-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 77, 109, 0.5);
+            background: linear-gradient(45deg, #ff758f, #ff4d6d);
+            border-color: #ffffff;
+        }
+    
+        .next-page-btn i {
+            transition: transform 0.4s ease;
+        }
+    
+        .next-page-btn:hover i {
+            transform: translateX(8px);
+        }
+    </style>
+
+
+    <script>
+        function playMusic() {
+            var audio = document.getElementById("bgMusic");
+            audio.play();
+            // Hint hide kar dena jab music start ho jaye
+            document.querySelector(".music-hint").style.display = "none";
+        }
+    </script>
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js">
+
+</body>
+</html>
